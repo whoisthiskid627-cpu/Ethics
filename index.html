@@ -22,7 +22,7 @@
         <p class="eyebrow">DIACHRONIC AUTHORSHIP THEORY · V2</p>
         <h1>Make the reasoning<br><span>visible.</span></h1>
         <p class="intro-copy">Enter probability distributions for a proposed action. This single-locus calculator shows how your assumptions flow through selected DAT v2 information-theoretic measures.</p>
-        <div class="notice"><span aria-hidden="true">ⓘ</span><p><strong>This is not an objective moral authority.</strong> It applies one proposed framework to assumptions you provide. Its own source text identifies unresolved theoretical problems, and a finite score alone cannot settle whether an action is permissible.</p></div>
+        <div class="notice"><p><strong>Quick guide</strong><br>Decide what the possible perspectives (“frames”) and outcomes are. Use evidence or your best estimates for the chances. Separate outcomes with commas and perspectives with semicolons; each row must add up to 1. Keep the same order in every box. Click <em>Load example</em> to see a filled-in version.</p></div>
       </section>
 
       <section class="workbench" aria-labelledby="input-title">
@@ -38,34 +38,34 @@
           <div class="input-grid">
             <fieldset class="input-card">
               <legend><span class="step">A</span>Reference &amp; feasible outcomes</legend>
-              <p class="field-help">Each row is a plausible frame; each number is an outcome probability. Keep the same rows and columns in both boxes. Separate values with commas and rows with semicolons.</p>
-              <label for="targets">Co-admissible target distributions Q*</label>
+              <p class="field-help">For each perspective, estimate the outcome chances you want to preserve and which outcomes remain possible after the action.</p>
+              <label for="targets">Reference outcome chances Q*</label>
               <textarea id="targets" rows="3" spellcheck="false" aria-describedby="matrix-hint"></textarea>
-              <label for="feasible">Distributions feasible after the action P</label>
+              <label for="feasible">Outcome chances after the action P</label>
               <textarea id="feasible" rows="3" spellcheck="false"></textarea>
-              <span class="small-hint" id="matrix-hint">Example: <code>0.9, 0.1; 0.1, 0.9</code></span>
+              <span class="small-hint" id="matrix-hint">One row per perspective. Example: <code>0.9, 0.1; 0.1, 0.9</code></span>
             </fieldset>
 
             <fieldset class="input-card">
               <legend><span class="step">B</span>Authorship channels</legend>
-              <p class="field-help">Rows represent frames and columns represent outcomes. These channels are used to estimate baseline and post-action authorship capacity.</p>
-              <label for="baseline-channel">Baseline channel P(Y | frame)</label>
+              <p class="field-help">For each perspective, estimate the chance of each outcome before and after the action. Keep the same row and outcome order as above.</p>
+              <label for="baseline-channel">Before the action</label>
               <textarea id="baseline-channel" rows="3" spellcheck="false"></textarea>
-              <label for="action-channel">Post-action channel P(Y | frame)</label>
+              <label for="action-channel">After the action</label>
               <textarea id="action-channel" rows="3" spellcheck="false"></textarea>
             </fieldset>
 
             <fieldset class="input-card">
               <legend><span class="step">C</span>Transparency &amp; comparison</legend>
-              <p class="field-help">Enter the post-intervention frame distributions with and without full mechanism disclosure. Their Jensen–Shannon divergence estimates capture.</p>
-              <label for="actual-frames">Actual post-action frame distribution</label>
+              <p class="field-help">Estimate how likely each perspective is after the action, then how likely it would be if the action’s methods were explained.</p>
+              <label for="actual-frames">Perspectives after the action</label>
               <input id="actual-frames" type="text" inputmode="decimal" spellcheck="false" aria-describedby="frames-hint">
-              <label for="revealed-frames">Frame distribution after disclosure</label>
+              <label for="revealed-frames">Perspectives after full explanation</label>
               <input id="revealed-frames" type="text" inputmode="decimal" spellcheck="false">
-              <span class="small-hint" id="frames-hint">Comma-separated probabilities; one per frame.</span>
+              <span class="small-hint" id="frames-hint">One number per perspective, in the same order as above.</span>
               <label class="checkbox-row" for="finite-alternative">
                 <input id="finite-alternative" type="checkbox" checked>
-                <span>A finite-regret alternative is available</span>
+                <span>Another option with finite regret is available</span>
               </label>
             </fieldset>
           </div>
