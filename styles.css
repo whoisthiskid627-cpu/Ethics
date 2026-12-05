@@ -368,6 +368,52 @@ td {
   margin: 10px 0;
 }
 
+.math-guide {
+  margin: 25px 0;
+  padding: 14px 16px;
+  border: 1px solid #ccc;
+}
+
+.math-guide summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.math-intro {
+  margin-top: 12px;
+}
+
+.formula-item {
+  padding: 12px 0;
+  border-top: 1px solid #ddd;
+}
+
+.formula-item h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.formula-item p {
+  margin: 7px 0;
+}
+
+.formula {
+  padding: 8px;
+  background: #f2f2f2;
+  line-height: 1.8;
+}
+
+.formula code {
+  overflow-wrap: anywhere;
+}
+
+.math-note {
+  margin: 10px 0 0;
+  color: #555;
+  font-size: 13px;
+}
+
 footer {
   display: flex;
   justify-content: space-between;

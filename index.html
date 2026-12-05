@@ -160,6 +160,55 @@
         <p>For a row like <code>0.9, 0.1</code>, the two numbers mean 90% and 10%, and must total 100%. Separate rows with a semicolon. Keep outcomes in the same order everywhere.</p>
       </section>
 
+      <details class="math-guide">
+        <summary>How do the formulas work?</summary>
+        <p class="math-intro">The calculator turns your chance estimates into a few measurements. In the formulas, q and p are chances, “sum” means add the result for every outcome, and log2 is a way of measuring information in bits. Here is what each formula means and why DAT v2 uses it.</p>
+
+        <article class="formula-item">
+          <h3>1. Uncertainty in the outcomes</h3>
+          <p class="formula"><code>H(Q) = -sum q log2(q)</code></p>
+          <p><strong>In plain language:</strong> H measures how uncertain the outcome chances are. If one outcome is certain, H is 0. If several outcomes are possible, H is larger. The result is measured in bits.</p>
+          <p><strong>Why it is used:</strong> DAT v2 uses this to put the loss of options in context. Losing an outcome that had a meaningful chance matters more than losing one that had almost no chance.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>2. How much the action changes the chances</h3>
+          <p class="formula"><code>D(Q || P) = sum q log2(q / p)</code></p>
+          <p><strong>In plain language:</strong> Q is the reference chance for each outcome. P is the chance after the action. This compares the two lists. If Q gives an outcome some chance but P gives it none, the result is infinite because that outcome was completely removed.</p>
+          <p><strong>Why it is used:</strong> DAT v2 chooses this comparison because it strongly flags outcomes that become impossible, rather than treating their loss as a small change.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>3. Foreclosure, adjusted for the starting uncertainty</h3>
+          <p class="formula"><code>F = D(Q || P) / H(Q)</code></p>
+          <p><strong>In plain language:</strong> Divide the change in chances by the uncertainty in the reference chances. The calculator does this for each point of view and displays the largest result.</p>
+          <p><strong>Why it is used:</strong> This makes the comparison relative to how many meaningful possibilities there were to begin with. Looking at the largest result keeps one point of view's loss from being hidden by another's smaller result.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>4. How much the outcome depends on the point of view</h3>
+          <p class="formula"><code>I = sum p(frame, outcome) log2(p(outcome | frame) / p(outcome))</code><br><code>R = largest possible I over frame chances</code></p>
+          <p><strong>In plain language:</strong> This measures how much knowing a person's point of view helps predict what happens. R is the highest value the channel can reach. The calculator finds it for the before-action and after-action lists.</p>
+          <p><strong>Why it is used:</strong> DAT v2 treats a person's ability to affect what happens as a kind of authorship. If the outcomes stay the same no matter the point of view, this value is near zero.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>5. Change after explaining the action</h3>
+          <p class="formula"><code>JSD(A, B) = (D(A || M) + D(B || M)) / 2</code><br><code>M = (A + B) / 2</code></p>
+          <p><strong>In plain language:</strong> A is the estimated mix of views before the explanation. B is the mix after the explanation. JSD compares both lists with their midpoint M. A value of 0 means the lists are the same.</p>
+          <p><strong>Why it is used:</strong> DAT v2 uses this as a bounded comparison for how much an action's effect changes when its methods are explained.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>6. Genuine authorship and total regret</h3>
+          <p class="formula"><code>Rgen = max(0, Rafter - JSD)</code><br><code>Authorship deficit = Rbefore / Rgen - 1</code><br><code>Total regret = largest foreclosure + authorship deficit</code></p>
+          <p><strong>In plain language:</strong> First, subtract the explanation comparison from after-action authorship, but do not let the result go below zero. Then compare that with before-action authorship. Add this loss to the largest foreclosure result. If after-action authorship is zero while before-action authorship is above zero, the deficit is infinite.</p>
+          <p><strong>Why it is used:</strong> DAT v2 combines lost options with reduced ability to affect outcomes. Its rationale is that either kind of loss can matter even when the other one is small.</p>
+        </article>
+
+        <p class="math-note">These are the simplified formulas used by this calculator. DAT v2 proposes the reasons above for choosing them. Some parts of the full theory are not included here, as described in the calculation notes.</p>
+      </details>
+
       <footer>
         <span>DAT Ethics Calculator</span>
       </footer>
