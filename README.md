@@ -12,9 +12,9 @@ The calculator accepts comma-separated probability vectors and semicolon- or new
 
 It computes a simplified, single-locus version of:
 
-- Discrete channel capacity for baseline and post-action channels using the Blahut–Arimoto iteration.
+- Discrete channel capacity for baseline and post-action channels using the Blahut-Arimoto iteration.
 - Forward KL divergence and target entropy for each plausible frame, then the worst normalized foreclosure.
-- Jensen–Shannon divergence between the actual and disclosed frame distributions.
+- Jensen-Shannon divergence between the actual and disclosed frame distributions.
 - Genuine authorship and the DAT v2 regret expression.
 
 An infinite score is called impermissible only when the user indicates that a finite-regret alternative exists. Finite regret is not treated as a standalone permission verdict: DAT v2 requires comparisons among actions and depends on assumptions that its source text itself describes as unresolved. Results are decision support under the entered model, not authoritative moral judgments.

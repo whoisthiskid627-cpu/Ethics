@@ -175,15 +175,15 @@ function render(result) {
 
   if (infinite && hasAlternative) {
     title.textContent = "Impermissible under DAT v2";
-    copy.textContent = "The model assigns infinite regret, and you indicated a finite-regret alternative is available. This is the framework's conditional impermissibility result—not an independent moral fact.";
+    copy.textContent = "The model gives this action infinite regret. You marked another option as available.";
     icon.textContent = "!";
   } else if (infinite) {
-    title.textContent = "Infinite regret; verdict is conditional";
-    copy.textContent = "The model assigns infinite regret, but no finite-regret alternative was indicated. DAT v2's impermissibility test requires a finite option for comparison.";
+    title.textContent = "Infinite regret, but no alternative selected";
+    copy.textContent = "You marked that no other option avoids removing an outcome. This result can only be compared when another option is available.";
     icon.textContent = "∞";
   } else {
-    title.textContent = "Finite regret; not enough to decide";
-    copy.textContent = "DAT v2 ranks actions against alternatives. This finite score describes the supplied scenario, but cannot by itself establish that the action is permissible or impermissible.";
+    title.textContent = "Finite regret";
+    copy.textContent = "This is the result for the numbers you entered. Compare it with other choices before deciding.";
     icon.textContent = "i";
   }
 
@@ -207,8 +207,8 @@ function render(result) {
   const steps = [
     `Capture: JSD(actual, disclosed) = ${format(capture)} bits.`,
     `Channel capacities: R* = ${format(baselineCapacity)} bits; raw post-action capacity = ${format(rawActionCapacity)} bits.`,
-    `Genuine authorship: max(0, raw capacity − capture) = max(0, ${format(rawActionCapacity)} − ${format(capture)}) = ${format(genuineAuthorship)} bits.`,
-    `Authorship deficit: R* / Rgen − 1 = ${format(authorshipDeficit)}.`,
+    `Genuine authorship: max(0, raw capacity - capture) = max(0, ${format(rawActionCapacity)} - ${format(capture)}) = ${format(genuineAuthorship)} bits.`,
+    `Authorship deficit: R* / Rgen - 1 = ${format(authorshipDeficit)}.`,
     `Total regret: max-frame normalized foreclosure + authorship deficit = ${format(foreclosure)} + ${format(authorshipDeficit)} = ${format(regret)}.`
   ];
   document.querySelector("#calculation-steps").replaceChildren(...steps.map((text) => {
