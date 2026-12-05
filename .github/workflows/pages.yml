@@ -29,7 +29,10 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: |
+            index.html
+            styles.css
+            app.js
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
