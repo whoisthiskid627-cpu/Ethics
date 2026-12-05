@@ -79,6 +79,15 @@ h1 span {
   display: inline;
 }
 
+.notice ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.notice li {
+  margin: 4px 0;
+}
+
 .workbench,
 .results {
   padding: 20px 0 35px;

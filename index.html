@@ -18,8 +18,15 @@
 
     <main>
       <section class="intro">
-        <p class="intro-copy">Enter probability distributions for a proposed action. This single-locus calculator shows how your assumptions flow through selected DAT v2 information-theoretic measures.</p>
-        <div class="notice"><p><strong>Quick guide</strong><br>Decide what the possible perspectives (“frames”) and outcomes are. Use evidence or your best estimates for the chances. Separate outcomes with commas and perspectives with semicolons; each row must add up to 1. Keep the same order in every box. Click <em>Load example</em> to see a filled-in version.</p></div>
+        <p class="intro-copy">Describe what could happen and how your proposed action might change it. Sample numbers are already filled in: press “Calculate” to see the example, or replace them with your own estimates.</p>
+        <div class="notice">
+          <strong>How to fill this in</strong>
+          <ol>
+            <li>Choose at least two outcomes, such as “A happens” and “B happens.” A point of view is a priority someone might have, such as safety or personal choice. Keep the outcomes and points of view in the same order in every box.</li>
+            <li>Enter chances as decimals: 80% is <code>0.8</code>. Separate outcomes with commas and different points of view with semicolons. Each row must add up to 1.</li>
+            <li>Use real information if you have it; otherwise use your best estimate. The example shows the format.</li>
+          </ol>
+        </div>
       </section>
 
       <section class="workbench" aria-labelledby="input-title">
@@ -28,41 +35,41 @@
             <p class="eyebrow">01 / YOUR SCENARIO</p>
             <h2 id="input-title">Describe the model</h2>
           </div>
-          <button class="text-button" id="example-button" type="button">Load example</button>
+          <button class="text-button" id="example-button" type="button">Reload example</button>
         </div>
 
         <form id="calculator-form">
           <div class="input-grid">
             <fieldset class="input-card">
-              <legend><span class="step">A</span>Reference &amp; feasible outcomes</legend>
-              <p class="field-help">For each perspective, estimate the outcome chances you want to preserve and which outcomes remain possible after the action.</p>
-              <label for="targets">Reference outcome chances Q*</label>
+              <legend><span class="step">1</span>List possible outcomes</legend>
+              <p class="field-help">For each point of view, enter the chances of each outcome it prefers, then the chances of those outcomes that remain possible after the action.</p>
+              <label for="targets">Outcome chances from each point of view</label>
               <textarea id="targets" rows="3" spellcheck="false" aria-describedby="matrix-hint"></textarea>
-              <label for="feasible">Outcome chances after the action P</label>
+              <label for="feasible">Outcome chances left after the action</label>
               <textarea id="feasible" rows="3" spellcheck="false"></textarea>
-              <span class="small-hint" id="matrix-hint">One row per perspective. Example: <code>0.9, 0.1; 0.1, 0.9</code></span>
+              <span class="small-hint" id="matrix-hint">Each row is one point of view. <code>0.9, 0.1</code> means 90% for the first outcome and 10% for the second.</span>
             </fieldset>
 
             <fieldset class="input-card">
-              <legend><span class="step">B</span>Authorship channels</legend>
-              <p class="field-help">For each perspective, estimate the chance of each outcome before and after the action. Keep the same row and outcome order as above.</p>
-              <label for="baseline-channel">Before the action</label>
+              <legend><span class="step">2</span>What could happen before and after?</legend>
+              <p class="field-help">For each point of view, estimate how likely each outcome is before the action and after it. Use the same order as in step 1. These estimates show how much the action changes what can happen.</p>
+              <label for="baseline-channel">Chances before the action</label>
               <textarea id="baseline-channel" rows="3" spellcheck="false"></textarea>
-              <label for="action-channel">After the action</label>
+              <label for="action-channel">Chances after the action</label>
               <textarea id="action-channel" rows="3" spellcheck="false"></textarea>
             </fieldset>
 
             <fieldset class="input-card">
-              <legend><span class="step">C</span>Transparency &amp; comparison</legend>
-              <p class="field-help">Estimate how likely each perspective is after the action, then how likely it would be if the action’s methods were explained.</p>
-              <label for="actual-frames">Perspectives after the action</label>
+              <legend><span class="step">3</span>Could an explanation change someone’s view?</legend>
+              <p class="field-help">Estimate how likely the affected person is to hold each point of view after the action, then after someone clearly explains how the action was done. Use the same point-of-view order as above.</p>
+              <label for="actual-frames">Chance of each point of view after the action</label>
               <input id="actual-frames" type="text" inputmode="decimal" spellcheck="false" aria-describedby="frames-hint">
-              <label for="revealed-frames">Perspectives after full explanation</label>
+              <label for="revealed-frames">Chance after the action is explained</label>
               <input id="revealed-frames" type="text" inputmode="decimal" spellcheck="false">
-              <span class="small-hint" id="frames-hint">One number per perspective, in the same order as above.</span>
+              <span class="small-hint" id="frames-hint">One number per point of view; the list must add up to 1. Example: <code>0.6, 0.4</code> means 60% for the first view and 40% for the second.</span>
               <label class="checkbox-row" for="finite-alternative">
                 <input id="finite-alternative" type="checkbox" checked>
-                <span>Another option with finite regret is available</span>
+                <span>Another action is available that avoids removing an outcome</span>
               </label>
             </fieldset>
           </div>
