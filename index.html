@@ -35,7 +35,6 @@
             <p class="eyebrow">01 / YOUR SCENARIO</p>
             <h2 id="input-title">Describe the model</h2>
           </div>
-          <button class="text-button" id="example-button" type="button">Reload example</button>
         </div>
 
         <form id="calculator-form">
@@ -137,6 +136,28 @@
           <ol class="calculation-steps" id="calculation-steps"></ol>
         </article>
         <p class="model-caveat">Interpretation is conditional on the distributions and assumptions entered. For each frame, the entered P row is treated as the only remaining feasible distribution; the full theory's infimum over feasible sets, uncertainty over models, and multi-locus minimax/leximin comparison are not implemented. DAT v2's source text also flags unresolved questions about capture subtraction, disclosure, latent agency, and conflicting interests. This calculator does not validate those assumptions or replace human judgment.</p>
+      </section>
+
+      <section class="help-section" aria-labelledby="percentage-title">
+        <h2 id="percentage-title">How do I work out the percentages?</h2>
+        <p>If you have records, count how often an outcome happened and divide by the total. For example, 18 times out of 20 is 18 ÷ 20 = 0.9, or 90%. Type <code>0.9</code>, not <code>90</code>. The other 2 out of 20 is <code>0.1</code>, or 10%.</p>
+        <p>Each row or list must add up to 100% (or 1 as decimals). If you are predicting what might happen and have no records, use your best estimate and remember it is an assumption, not a measured fact.</p>
+        <a class="primary-button" href="#worked-example">See a complete example</a>
+      </section>
+
+      <section class="help-section" id="worked-example" aria-labelledby="example-title">
+        <h2 id="example-title">Complete example: filling every box</h2>
+        <p>Imagine two possible outcomes: <strong>A</strong> and <strong>B</strong>. Consider two priorities: “safety first” and “choice first.” The made-up numbers below demonstrate the format; they are not facts about your situation.</p>
+        <ol class="example-list">
+          <li><strong>Outcome chances from each point of view:</strong> Safety first assigns 90% to A and 10% to B; choice first assigns 10% to A and 90% to B. Enter <code>0.9, 0.1; 0.1, 0.9</code>.</li>
+          <li><strong>Outcome chances left after the action:</strong> Suppose your estimate is 88%/12% for the first view and 12%/88% for the second. Enter <code>0.88, 0.12; 0.12, 0.88</code>.</li>
+          <li><strong>Chances before the action:</strong> Use the starting estimates for each view: <code>0.9, 0.1; 0.1, 0.9</code>.</li>
+          <li><strong>Chances after the action:</strong> Use the after-action estimates from step 2: <code>0.88, 0.12; 0.12, 0.88</code>.</li>
+          <li><strong>Chance of each point of view after the action:</strong> If you estimate both views are equally likely, enter <code>0.5, 0.5</code>.</li>
+          <li><strong>Chance after the action is explained:</strong> If you still estimate an even split, enter <code>0.5, 0.5</code>. These last two values are estimates about how views may change.</li>
+          <li><strong>Another action is available:</strong> Check this if there is another choice that would avoid making an outcome impossible.</li>
+        </ol>
+        <p>For a row like <code>0.9, 0.1</code>, the two numbers mean 90% and 10%, and must total 100%. Separate rows with a semicolon. Keep outcomes in the same order everywhere.</p>
       </section>
 
       <footer>

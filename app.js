@@ -232,7 +232,7 @@ form.addEventListener("submit", (event) => {
   }
 });
 
-document.querySelector("#example-button").addEventListener("click", () => {
+function loadExample() {
   document.querySelector("#targets").value = example.targets;
   document.querySelector("#feasible").value = example.feasible;
   document.querySelector("#baseline-channel").value = example.baseline;
@@ -242,6 +242,6 @@ document.querySelector("#example-button").addEventListener("click", () => {
   document.querySelector("#finite-alternative").checked = true;
   errorBox.hidden = true;
   calculate();
-});
+}
 
-document.querySelector("#example-button").click();
+loadExample();

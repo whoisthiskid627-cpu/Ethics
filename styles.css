@@ -205,12 +205,14 @@ code {
 }
 
 .primary-button {
+  display: inline-block;
   padding: 9px 13px;
   border: 1px solid #333;
   background: #333;
   color: white;
   font-size: 14px;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .primary-button:hover {
@@ -346,6 +348,24 @@ td {
   border-left: 3px solid #888;
   background: #f5f5f5;
   font-size: 13px;
+}
+
+.help-section {
+  margin: 25px 0;
+  padding: 16px;
+  border: 1px solid #ccc;
+}
+
+.help-section h2 {
+  margin-top: 0;
+}
+
+.example-list {
+  padding-left: 24px;
+}
+
+.example-list li {
+  margin: 10px 0;
 }
 
 footer {
