@@ -17,7 +17,7 @@ It computes a simplified, single-locus version of:
 - Jensen-Shannon divergence between the actual and disclosed frame distributions.
 - Genuine authorship and the DAT v2 regret expression.
 
-The page includes an expandable plain-language guide to the formulas, their variables, and DAT v2's rationale for using them.
+The page includes an expandable plain-language guide to the calculator formulas and the additional equations in the DAT v2 source text. It explains each formula, its variables, DAT v2's rationale, and which equations the simplified calculator does not implement.
 
 An infinite score is called impermissible only when the user indicates that a finite-regret alternative exists. Finite regret is not treated as a standalone permission verdict: DAT v2 requires comparisons among actions and depends on assumptions that its source text itself describes as unresolved. Results are decision support under the entered model, not authoritative moral judgments.
 

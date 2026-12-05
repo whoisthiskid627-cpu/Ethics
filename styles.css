@@ -384,6 +384,13 @@ td {
   margin-top: 12px;
 }
 
+.full-math-title {
+  margin: 20px 0 8px;
+  padding-top: 14px;
+  border-top: 2px solid #ccc;
+  font-size: 19px;
+}
+
 .formula-item {
   padding: 12px 0;
   border-top: 1px solid #ddd;
