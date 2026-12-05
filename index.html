@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>DAT Ethics Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="DAT Ethics Calculator home">
+        <span class="mark" aria-hidden="true">D</span>
+        <span>DAT <span class="muted-word">ETHICS</span></span>
+      </a>
+      <span class="topbar-note">A transparent decision-support tool</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">DIACHRONIC AUTHORSHIP THEORY · V2</p>
+        <h1>Make the reasoning<br><span>visible.</span></h1>
+        <p class="intro-copy">Enter probability distributions for a proposed action. This single-locus calculator shows how your assumptions flow through selected DAT v2 information-theoretic measures.</p>
+        <div class="notice"><span aria-hidden="true">ⓘ</span><p><strong>This is not an objective moral authority.</strong> It applies one proposed framework to assumptions you provide. Its own source text identifies unresolved theoretical problems, and a finite score alone cannot settle whether an action is permissible.</p></div>
+      </section>
+
+      <section class="workbench" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / YOUR SCENARIO</p>
+            <h2 id="input-title">Describe the model</h2>
+          </div>
+          <button class="text-button" id="example-button" type="button">Load example</button>
+        </div>
+
+        <form id="calculator-form">
+          <div class="input-grid">
+            <fieldset class="input-card">
+              <legend><span class="step">A</span>Reference &amp; feasible outcomes</legend>
+              <p class="field-help">Each row is a plausible frame; each number is an outcome probability. Keep the same rows and columns in both boxes. Separate values with commas and rows with semicolons.</p>
+              <label for="targets">Co-admissible target distributions Q*</label>
+              <textarea id="targets" rows="3" spellcheck="false" aria-describedby="matrix-hint"></textarea>
+              <label for="feasible">Distributions feasible after the action P</label>
+              <textarea id="feasible" rows="3" spellcheck="false"></textarea>
+              <span class="small-hint" id="matrix-hint">Example: <code>0.9, 0.1; 0.1, 0.9</code></span>
+            </fieldset>
+
+            <fieldset class="input-card">
+              <legend><span class="step">B</span>Authorship channels</legend>
+              <p class="field-help">Rows represent frames and columns represent outcomes. These channels are used to estimate baseline and post-action authorship capacity.</p>
+              <label for="baseline-channel">Baseline channel P(Y | frame)</label>
+              <textarea id="baseline-channel" rows="3" spellcheck="false"></textarea>
+              <label for="action-channel">Post-action channel P(Y | frame)</label>
+              <textarea id="action-channel" rows="3" spellcheck="false"></textarea>
+            </fieldset>
+
+            <fieldset class="input-card">
+              <legend><span class="step">C</span>Transparency &amp; comparison</legend>
+              <p class="field-help">Enter the post-intervention frame distributions with and without full mechanism disclosure. Their Jensen–Shannon divergence estimates capture.</p>
+              <label for="actual-frames">Actual post-action frame distribution</label>
+              <input id="actual-frames" type="text" inputmode="decimal" spellcheck="false" aria-describedby="frames-hint">
+              <label for="revealed-frames">Frame distribution after disclosure</label>
+              <input id="revealed-frames" type="text" inputmode="decimal" spellcheck="false">
+              <span class="small-hint" id="frames-hint">Comma-separated probabilities; one per frame.</span>
+              <label class="checkbox-row" for="finite-alternative">
+                <input id="finite-alternative" type="checkbox" checked>
+                <span>A finite-regret alternative is available</span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="form-actions">
+            <p class="small-hint">Use probabilities between 0 and 1. Each row or vector must sum to 1.</p>
+            <button class="primary-button" type="submit">Calculate scenario <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+        </form>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="results-title" hidden aria-live="polite">
+        <div class="section-heading result-heading">
+          <div>
+            <p class="eyebrow">02 / CALCULATION</p>
+            <h2 id="results-title">What the model says</h2>
+          </div>
+          <span class="unit-tag">All information values in bits</span>
+        </div>
+        <div class="verdict-card" id="verdict-card">
+          <div class="verdict-icon" id="verdict-icon" aria-hidden="true">?</div>
+          <div>
+            <p class="eyebrow">DAT V2 RESULT</p>
+            <h3 id="verdict-title"></h3>
+            <p id="verdict-copy"></p>
+          </div>
+          <span class="score-pill" id="score-pill"></span>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-label">Forward-KL foreclosure</span>
+            <strong id="foreclosure-value"></strong>
+            <span class="metric-detail">Worst normalized Q* → P divergence</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Baseline authorship R*</span>
+            <strong id="baseline-value"></strong>
+            <span class="metric-detail">Capacity of the baseline channel</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Genuine authorship Rgen</span>
+            <strong id="genuine-value"></strong>
+            <span class="metric-detail">Post-action capacity less capture</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Total regret ρ</span>
+            <strong id="regret-value"></strong>
+            <span class="metric-detail">Normalized foreclosure + authorship deficit</span>
+          </article>
+        </div>
+        <article class="breakdown-card">
+          <div class="breakdown-heading">
+            <div>
+              <p class="eyebrow">SHOW YOUR WORK</p>
+              <h3>Step-by-step breakdown</h3>
+            </div>
+            <span class="unit-tag" id="capture-value"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Frame</th><th>Forward KL D(Q* ‖ P)</th><th>Target entropy H(Q*)</th><th>Normalized foreclosure</th></tr></thead>
+              <tbody id="frame-rows"></tbody>
+            </table>
+          </div>
+          <ol class="calculation-steps" id="calculation-steps"></ol>
+        </article>
+        <p class="model-caveat">Interpretation is conditional on the distributions and assumptions entered. For each frame, the entered P row is treated as the only remaining feasible distribution; the full theory's infimum over feasible sets, uncertainty over models, and multi-locus minimax/leximin comparison are not implemented. DAT v2's source text also flags unresolved questions about capture subtraction, disclosure, latent agency, and conflicting interests. This calculator does not validate those assumptions or replace human judgment.</p>
+      </section>
+
+      <footer>
+        <span>DAT Ethics Calculator</span>
+        <span>Transparent calculations · Human judgment required</span>
+      </footer>
+    </main>
+  </body>
+</html>
