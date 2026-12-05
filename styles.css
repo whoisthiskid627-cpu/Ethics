@@ -406,13 +406,15 @@ td {
 }
 
 .formula {
+  overflow-x: auto;
+  margin: 10px 0;
   padding: 8px;
   background: #f2f2f2;
-  line-height: 1.8;
+  font-size: 1.05rem;
 }
 
-.formula code {
-  overflow-wrap: anywhere;
+.formula mjx-container[display="true"] {
+  margin: 0 !important;
 }
 
 .math-note {

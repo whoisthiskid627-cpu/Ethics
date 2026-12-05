@@ -5,6 +5,7 @@ A dependency-free, browser-based calculator for exploring the information-theore
 ## Run locally
 
 Open `index.html` in a modern browser. No build step or package installation is required.
+An internet connection is needed to load MathJax from jsDelivr and typeset the equations.
 
 ## Inputs and interpretation
 
