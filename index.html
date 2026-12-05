@@ -35,6 +35,7 @@
             <p class="eyebrow">01 / YOUR SCENARIO</p>
             <h2 id="input-title">Describe the model</h2>
           </div>
+          <a class="text-button" href="#math-guide">View formulas</a>
         </div>
 
         <form id="calculator-form">
@@ -160,9 +161,56 @@
         <p>For a row like <code>0.9, 0.1</code>, the two numbers mean 90% and 10%, and must total 100%. Separate rows with a semicolon. Keep outcomes in the same order everywhere.</p>
       </section>
 
-      <details class="math-guide">
-        <summary>How do the formulas work?</summary>
+      <details class="math-guide" id="math-guide" open>
+        <summary>Full equations from DAT v2, with explanations</summary>
         <p class="math-intro">The calculator turns your chance estimates into a few measurements. In the formulas, q and p are chances, “sum” means add the result for every outcome, and log2 is a way of measuring information in bits. Here is what each formula means and why DAT v2 uses it.</p>
+
+        <h2 class="full-math-title">The equations from your text</h2>
+        <p>These are the main equations in the pasted explanation, written in a shorter text format. Read each line with the plain-language notes below it.</p>
+
+        <article class="formula-item">
+          <h3>Chain rule: frame authorship and tactical authorship</h3>
+          <p class="formula"><code>I_q(Theta_i, Pi_i; Y | h_t) = I_q(Theta_i; Y | h_t) + I_q(Pi_i; Y | Theta_i, h_t) = R_i + T_i</code><br><code>R_i(h_t; T) = sup_q I_q(Theta_i; Y_(t:t+T) | h_t)</code></p>
+          <p><strong>What the symbols mean:</strong> i identifies a person. Theta is what the person cares about. Pi is the plan they choose based on what they care about. Y is what happens. h_t is the situation so far. T is the time period. q is a possible set of chances for the person's different priorities.</p>
+          <p><strong>In plain language:</strong> The first equation splits influence over outcomes into two parts. R, called frame or hermeneutic authorship, asks whether changing priorities changes what happens. T, called tactical authorship, asks whether carrying out a plan changes what happens while the priorities stay the same. The second equation says to find the greatest R across possible starting chances for the priorities.</p>
+          <p><strong>Why the theory uses it:</strong> Someone might be good at carrying out instructions but have no say in what goals matter. The split is meant to show that difference. This calculator estimates R from the before and after outcome lists. It does not separately calculate tactical authorship T.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Capture: compare views before and after full disclosure</h3>
+          <p class="formula"><code>C_(j to i)(a_j | h_t) = D_JS(P(Theta_i^(t+1) | a_j, h_t), P(Theta_i^(t+1) | a_j, Reveal(a_j), h_t))</code><br><code>D_JS(A, B) = 0.5 D_KL(A || M) + 0.5 D_KL(B || M)</code><br><code>M = (A + B) / 2</code><br><code>R_i_gen(h_t after a) = max(0, R_i(h_t after a) - C_ext_to_i(a | h_t))</code></p>
+          <p><strong>What the symbols mean:</strong> j is the person taking the action a. i is the person whose view may change. C is the capture score. A is the estimated mix of views after the action. B is the estimated mix after the action and a full explanation of how it worked. M is halfway between those two lists. D_JS compares each list with that midpoint.</p>
+          <p><strong>In plain language:</strong> If the person's estimated views stay the same after the full explanation, the capture score is 0. A larger difference gives a larger score. JSD is symmetric, so swapping the two lists does not change it, and it is never more than 1 bit. The last line subtracts capture from authorship and never allows the result below zero.</p>
+          <p><strong>Why the theory uses it:</strong> The proposed test is whether a change of view would survive disclosure of the action and its methods. The source argues this can distinguish open discussion from hidden steering. It also notes an open problem: subtracting a measure capped at 1 bit from authorship that may be several bits may not represent capture fairly. This calculator uses that subtraction as written.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Horizon foreclosure: compare the target with every remaining option</h3>
+          <p class="formula"><code>F_i(a | h_t; T) = sup_(theta in Theta_i_plaus(h_t)) inf_(P in P_i(h_t after a)) D_KL(Q*_theta || P)</code><br><code>D_KL(Q || P) = sum_y q(y) log2(q(y) / p(y))</code></p>
+          <p><strong>What the symbols mean:</strong> Q*_theta is the target chance list for one plausible point of view. P is a chance list still possible after action a. D_KL compares the lists outcome by outcome. The sum means calculate a term for every outcome and add them. “sup” means select the largest result across the plausible views. “inf” means select the smallest distance across the options that remain.</p>
+          <p><strong>In plain language:</strong> For each point of view, find the remaining option closest to its target. Then take the largest of those losses. If q(y) is above zero but p(y) is zero, the distance is infinite. That is how the formula marks a target outcome that the action makes impossible.</p>
+          <p><strong>Why forward KL:</strong> The order matters. With Q first and P second, removing an outcome that had a positive target chance gives an infinite distance. The source argues reverse KL can miss this deletion and JSD cannot give an infinite penalty because it is capped at 1 bit.</p>
+          <p><strong>What this calculator does:</strong> The full formula searches a set of remaining options for each point of view. This page asks you for one P list per point of view and treats it as the only remaining option.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Normalized regret: add lost options and lost authorship</h3>
+          <p class="formula"><code>rho_i(a; m, theta) = F_i^(m)(a | h_t; T) / H(Q*_theta) + (R_i*(m, T) / R_i_gen(h_t after a; m, T) - 1)</code><br><code>0 / 0 = 0; x / 0 = infinity when x &gt; 0</code></p>
+          <p><strong>What the symbols mean:</strong> rho is regret for person i under action a. m is one possible model of how the world works. theta is one plausible point of view. F is foreclosure. H is the uncertainty in the target chance list. R* is authorship before the action. Rgen is genuine authorship after it.</p>
+          <p><strong>In plain language:</strong> The first fraction measures how much the action changed the outcome chances compared with the amount of uncertainty at the start. The second fraction measures how much authorship was lost compared with before the action. Subtracting 1 makes no loss equal to zero. Add the two parts to get total regret.</p>
+          <p><strong>Why include both parts:</strong> Foreclosure alone can miss an action that leaves every outcome technically possible but makes outcomes almost random. Authorship loss alone can miss one outcome that was completely removed while the remaining outcomes are still controllable. The source uses both to capture those different cases.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Minimax and leximin: compare the worst outcomes for each person</h3>
+          <p class="formula"><code>worst regret for person i = max_(m, theta) rho_i(a; m, theta)</code><br><code>compare actions by leximin_i(worst regret for person i)</code></p>
+          <p><strong>In plain language:</strong> For each person, find the highest regret across the possible models and views. Put those person-by-person regrets in order from highest to lowest. Prefer the action with the smaller highest regret. If there is a tie, compare the next-highest, then the next.</p>
+          <p><strong>Why not just add everyone's score?</strong> The source gives this example: one person gets regret 4.50 while 100 people each improve from 0.50 to 0.30. Adding scores changes from 50.50 to 34.50 and could make the sacrifice look better. Comparing the worst-off person's regret notices the increase from 0.50 to 4.50.</p>
+          <p><strong>What this calculator does:</strong> It calculates one entered case. It does not compare multiple people, actions, or uncertain models, so it cannot carry out this ranking.</p>
+        </article>
+
+        <h2 class="full-math-title">More equations from the full DAT v2 text</h2>
+        <p>These equations describe parts of the larger theory. The calculator does not calculate all of them. The notes under each one say what is included.</p>
 
         <article class="formula-item">
           <h3>1. Uncertainty in the outcomes</h3>
