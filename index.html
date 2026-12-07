@@ -41,7 +41,10 @@
             <p class="eyebrow">01 / YOUR SCENARIO</p>
             <h2 id="input-title">Describe the model</h2>
           </div>
-          <a class="text-button" href="#math-guide">View formulas</a>
+          <div class="heading-actions">
+            <a class="text-button" href="#math-guide">View formulas</a>
+            <a class="text-button" href="#sens-guide">Compare actions with SENS</a>
+          </div>
         </div>
 
         <form id="calculator-form">
@@ -74,7 +77,7 @@
               <input id="revealed-frames" type="text" inputmode="decimal" spellcheck="false">
               <span class="small-hint" id="frames-hint">One number per point of view; the list must add up to 1. Example: <code>0.6, 0.4</code> means 60% for the first view and 40% for the second.</span>
               <label class="checkbox-row" for="finite-alternative">
-                <input id="finite-alternative" type="checkbox" checked>
+                <input id="finite-alternative" type="checkbox">
                 <span>Another action is available that avoids removing an outcome</span>
               </label>
             </fieldset>
@@ -173,6 +176,30 @@
 
         <h2 class="full-math-title">Core equations</h2>
         <p>These equations define the main measurements and decision rules.</p>
+
+        <article class="formula-item">
+          <h3>What this calculator actually computes</h3>
+          <p>The equations below describe this page's simplified calculation, not the complete DAT v2 decision procedure. Each row \(k\) is treated as one entered point of view, and its entered post-action distribution is the only remaining option considered for that row.</p>
+          <div class="formula">\[
+            \widehat{F}
+            = \max_k \frac{D_{\mathrm{KL}}(Q_k\|P_k)}{H(Q_k)},
+            \qquad
+            \widehat{R}^{*}=C(W_0),
+            \qquad
+            \widehat{R}_{a}=C(W_a)
+          \]</div>
+          <div class="formula">\[
+            \widehat{C}=D_{\mathrm{JS}}(A,B),
+            \qquad
+            \widehat{R}_{\mathrm{gen}}
+              =\max(0,\widehat{R}_{a}-\widehat{C}),
+            \qquad
+            \widehat{\rho}
+              =\widehat{F}
+              +\left(\frac{\widehat{R}^{*}}{\widehat{R}_{\mathrm{gen}}}-1\right)
+          \]</div>
+          <p>\(Q_k\) is the target row and \(P_k\) is the corresponding remaining-outcomes row. \(W_0\) and \(W_a\) are the before- and after-action channel matrices; \(C(W)\) is their channel capacity, found by maximizing mutual information over input distributions. \(A\) and \(B\) are the entered post-action and post-disclosure point-of-view distributions. For either ratio, the calculator uses \(0/0=0\) and \(x/0=+\infty\) for \(x&gt;0\). These estimates rely on your inputs and do not by themselves determine whether an action is permissible.</p>
+        </article>
 
         <article class="formula-item">
           <h3>Grouping equivalent paths</h3>
@@ -289,6 +316,151 @@
           <p>For example, one person could go from regret 0.50 to 4.50 while 100 people each improve from 0.50 to 0.30. Adding all scores would drop from 50.50 to 34.50 and hide the one person's large loss. Comparing the worst regret shows the increase from 0.50 to 4.50. This calculator evaluates one case, so it cannot compare multiple actions or people.</p>
         </article>
 
+      </details>
+
+      <details class="math-guide sens-guide" id="sens-guide">
+        <summary>SENS framework: equations, assumptions, and limitations</summary>
+        <p class="math-intro">This is a separate proposed framework from the DAT calculator above. The comparison tool calculates the score from estimates you enter; it does not measure the theoretical terms for you. Its ranking is only as meaningful as your definitions, data, and chosen scales.</p>
+
+        <article class="formula-item">
+          <h3>Normative bridge axiom</h3>
+          <p>SENS starts with an explicit value assumption: an action is better when it preserves or increases a finite system's capacity to maintain a coherent, reversible, future-legible model of the world under fixed resource constraints. This is a normative premise, not a result proved by the equations.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Compare actions using SENS</h3>
+          <p>Enter at least two actions and your estimates for each term. Use the same definitions, evidence, and scale for every action. For each action, the page calculates the score and applies your stated hard-filter results and thresholds. It does not derive \(\Delta F\), irreversibility, anticipatory volume, gluability, spectral expansion, or norm loss from raw scenario data.</p>
+          <form id="sens-form">
+            <div class="input-grid sens-settings">
+              <fieldset class="input-card">
+                <legend>1. Choose score weights</legend>
+                <p class="field-help">Weights must be positive. These are value and scale choices, not values determined by the theory.</p>
+                <label for="sens-alpha">α — anticipatory volume</label>
+                <input id="sens-alpha" type="number" step="any" min="0" required>
+                <label for="sens-beta">β — irreversibility</label>
+                <input id="sens-beta" type="number" step="any" min="0" required>
+                <label for="sens-eta">η — gluability</label>
+                <input id="sens-eta" type="number" step="any" min="0" required>
+                <label for="sens-zeta">ζ — spectral expansion</label>
+                <input id="sens-zeta" type="number" step="any" min="0" required>
+                <label for="sens-nu">ν — norm loss</label>
+                <input id="sens-nu" type="number" step="any" min="0" required>
+              </fieldset>
+              <fieldset class="input-card">
+                <legend>2. Set comparison thresholds</legend>
+                <p class="field-help">These are user-chosen decision rules. Use the same units as your scores.</p>
+                <label for="sens-theta">θ — minimum score for permissibility</label>
+                <input id="sens-theta" type="number" step="any" required>
+                <label for="sens-epsilon">εcomp — practical comparison tolerance</label>
+                <input id="sens-epsilon" type="number" step="any" min="0" required>
+                <label for="sens-rho">ρ — maximum spectral expansion allowed</label>
+                <input id="sens-rho" type="number" step="any" min="0" required>
+              </fieldset>
+              <div class="input-card">
+                <strong>Important</strong>
+                <p class="field-help">The score adds values that may have incompatible units. Normalize or justify their scales first. A numerical ranking is not proof that one action is morally correct.</p>
+              </div>
+            </div>
+
+            <div class="sens-action-heading">
+              <h4>3. Estimate each action</h4>
+              <button class="text-button" id="sens-add-action" type="button">Add another action</button>
+            </div>
+            <div class="sens-actions" id="sens-actions"></div>
+            <template id="sens-action-template">
+              <fieldset class="input-card sens-action-card">
+                <legend>Action</legend>
+                <button class="text-button sens-remove-action" type="button">Remove</button>
+                <label for="sens-action-name">Name for this action</label>
+                <input id="sens-action-name" data-field="name" type="text" required>
+                <label for="sens-action-deltaF">ΔF — free-energy change (lower is better)</label>
+                <input id="sens-action-deltaF" data-field="deltaF" type="number" step="any" required>
+                <label for="sens-action-irr">Irr — irreversibility cost (0 or higher)</label>
+                <input id="sens-action-irr" data-field="irr" type="number" step="any" min="0" required>
+                <label for="sens-action-ante">Ante — anticipatory volume (higher is better)</label>
+                <input id="sens-action-ante" data-field="ante" type="number" step="any" required>
+                <label for="sens-action-glue">Glue — gluability cost (0 or higher)</label>
+                <input id="sens-action-glue" data-field="glue" type="number" step="any" min="0" required>
+                <label for="sens-action-expansion">Positive spectral expansion (0 or higher)</label>
+                <input id="sens-action-expansion" data-field="expansion" type="number" step="any" min="0" required>
+                <label for="sens-action-normLoss">Norm loss (0 to 1)</label>
+                <input id="sens-action-normLoss" data-field="normLoss" type="number" step="any" min="0" max="1" required>
+                <label class="checkbox-row">
+                  <input data-field="symmetry" type="checkbox">
+                  <span>I have checked symmetry invariance</span>
+                </label>
+                <label class="checkbox-row">
+                  <input data-field="charges" type="checkbox">
+                  <span>I have checked charge conservation</span>
+                </label>
+              </fieldset>
+            </template>
+            <div class="form-actions">
+              <p class="small-hint">Mark a hard filter as passed only if you have checked it under a defined model.</p>
+              <button class="primary-button" type="submit">Compare SENS scores</button>
+            </div>
+            <div class="form-error" id="sens-error" role="alert" hidden></div>
+          </form>
+
+          <section class="sens-results" id="sens-results" aria-live="polite" hidden>
+            <h4>Comparison under your assumptions</h4>
+            <p id="sens-summary"></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Action</th><th>Filter result</th><th>SENS score</th><th>Threshold result</th><th>Score calculation</th></tr>
+                </thead>
+                <tbody id="sens-result-rows"></tbody>
+              </table>
+            </div>
+          </section>
+          <p class="model-caveat">This tool performs arithmetic on manually entered estimates. It cannot verify the estimates, resolve the theory's undefined measurements, or provide an authoritative ethical judgment. Treat close rankings as unresolved, especially when scores depend on arbitrary scaling.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Proposed score</h3>
+          <div class="formula">\[
+            \mathcal E(A\mid s)
+            =-\Delta F_A-\beta\,\mathrm{Irr}_A
+             +\alpha\,\mathrm{Ante}(s')
+             -\eta\,\mathrm{Glue}(A)
+             -\zeta\,\lambda_{\max}^{+}(J_A^\top J_A-I)
+             -\nu\,\mathcal N(A)
+          \]</div>
+          <p>The terms represent model coherence, irreversibility, viable future states, local-to-global consistency, dynamical expansion, and path-dependent transformations. Higher scores are meant to rank actions only after admissibility filters and all terms are defined. The weights \(\alpha,\beta,\eta,\zeta,\nu\) express value and scale choices; they are not supplied by the mathematics.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Key proposed measurements</h3>
+          <div class="formula">\[
+            \Delta F_A=F(M\cup A)-F(M),
+            \qquad
+            F(M)=-\log Z(M)+\lambda R(M)
+          \]</div>
+          <div class="formula">\[
+            \mathrm{Ante}(s')
+            =\log\mathrm{Vol}(\mathrm{Reach}(s'))
+              -\gamma h_\mu^{+}(s')
+          \]</div>
+          <div class="formula">\[
+            \mathrm{Glue}(A)=\left\|H^1(\mathcal C,\mathcal F_A)\right\|,
+            \qquad
+            \mathcal N(A)=1-\frac{1}{n}\sum_{i=1}^{n}\|q_i(A)\|
+          \]</div>
+          <p>These are candidate definitions, not ready-to-measure quantities as written. For example, reachability volume needs a chosen measure and finite region; a cohomology space needs a specified norm and coefficient system; and quaternion representations apply only to particular transformations, not to irreversible changes in general.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Fixes needed before using the score</h3>
+          <ul>
+            <li><strong>Make units compatible.</strong> The score adds terms that may be in nats, physical entropy units, volume-dependent units, or dimensionless quantities. Define units, normalize them, and test whether rankings survive reasonable weight changes.</li>
+            <li><strong>Separate information loss from thermodynamic entropy.</strong> \(k_B\ln 2\) per erased bit is a physical entropy quantity under stated physical assumptions. A Shannon conditional entropy in bits cannot be added to it without a conversion and a clearly defined model of the environment.</li>
+            <li><strong>Correct the rate–distortion rule.</strong> \(I(X;\hat X)\ge R(D_{\mathrm{safe}})\) alone does not ensure safe reconstruction. State the distortion requirement \(\mathbb E[d(X,\hat X)]\le D_{\mathrm{safe}}\), and check that the channel capacity satisfies \(C\ge R(D_{\mathrm{safe}})\).</li>
+            <li><strong>Resolve the tropical rule.</strong> A minimum cycle mean identifies the least-cost cycle, not the worst-case recurrent loop. Define the adversary/optimization direction that matches the intended worst-case claim.</li>
+            <li><strong>Make filters executable.</strong> A commutator requires operators on a shared space; the action is otherwise defined as a stochastic kernel. Specify the representation, threshold, data, and error tolerance for each hard constraint.</li>
+          </ul>
+          <p>Until these choices are made, the responsible website behavior is to present SENS as a transparent proposal and invite comparison of assumptions—not to output an authoritative ethical verdict.</p>
+        </article>
       </details>
 
       <footer>

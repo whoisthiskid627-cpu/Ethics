@@ -100,6 +100,12 @@ h1 span {
   gap: 12px;
 }
 
+.heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 h2 {
   font-size: 25px;
 }
@@ -148,7 +154,8 @@ h2 {
 }
 
 textarea,
-input[type="text"] {
+input[type="text"],
+input[type="number"] {
   width: 100%;
   padding: 8px;
   border: 1px solid #999;
@@ -167,8 +174,13 @@ input[type="text"] {
   min-height: 38px;
 }
 
+input[type="number"] {
+  min-height: 38px;
+}
+
 textarea:focus,
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="number"]:focus {
   outline: 2px solid #555;
   outline-offset: 1px;
 }
@@ -405,6 +417,44 @@ td {
   margin: 7px 0;
 }
 
+.sens-action-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 8px;
+}
+
+.sens-action-heading h4,
+.sens-results h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.sens-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sens-action-card {
+  min-width: 0;
+}
+
+.sens-action-card .sens-remove-action {
+  margin: 0 0 4px;
+}
+
+.sens-results {
+  margin-top: 20px;
+  padding: 13px;
+  border: 1px solid #ccc;
+}
+
+.sens-results h4 {
+  margin-bottom: 6px;
+}
+
 .formula {
   overflow-x: auto;
   margin: 10px 0;
@@ -459,7 +509,8 @@ footer {
   }
 
   .input-grid,
-  .metrics-grid {
+  .metrics-grid,
+  .sens-actions {
     grid-template-columns: 1fr;
   }
 

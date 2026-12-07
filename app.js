@@ -15,8 +15,13 @@ function readMatrix(id, label) {
   const raw = document.querySelector(`#${id}`).value.trim();
   if (!raw) throw new Error(`${label} is required.`);
   const rows = raw.split(/[;\n]+/).map((row) => row.trim()).filter(Boolean);
+  if (rows.length === 0) throw new Error(`${label}: enter at least one row.`);
   const matrix = rows.map((row, rowIndex) => {
-    const values = row.split(",").map((value) => Number(value.trim()));
+    const cells = row.split(",").map((value) => value.trim());
+    if (cells.some((value) => value === "")) {
+      throw new Error(`${label}, row ${rowIndex + 1}: enter a probability for every outcome.`);
+    }
+    const values = cells.map(Number);
     if (values.some((value) => !Number.isFinite(value) || value < 0 || value > 1)) {
       throw new Error(`${label}, row ${rowIndex + 1}: enter probabilities from 0 to 1.`);
     }
@@ -35,7 +40,11 @@ function readMatrix(id, label) {
 function readVector(id, label) {
   const raw = document.querySelector(`#${id}`).value.trim();
   if (!raw) throw new Error(`${label} is required.`);
-  const vector = raw.split(",").map((value) => Number(value.trim()));
+  const cells = raw.split(",").map((value) => value.trim());
+  if (cells.some((value) => value === "")) {
+    throw new Error(`${label}: enter a probability for every point of view.`);
+  }
+  const vector = cells.map(Number);
   if (vector.some((value) => !Number.isFinite(value) || value < 0 || value > 1)) {
     throw new Error(`${label}: enter probabilities from 0 to 1.`);
   }
@@ -170,20 +179,19 @@ function render(result) {
   const title = document.querySelector("#verdict-title");
   const copy = document.querySelector("#verdict-copy");
   const icon = document.querySelector("#verdict-icon");
-  const tone = infinite && hasAlternative ? "bad" : "caution";
-  verdictCard.dataset.tone = tone;
+  verdictCard.dataset.tone = "caution";
 
   if (infinite && hasAlternative) {
-    title.textContent = "Impermissible under DAT v2";
-    copy.textContent = "The model gives this action infinite regret. You marked another option as available.";
+    title.textContent = "Infinite regret under these inputs";
+    copy.textContent = "You indicated another action is available that avoids removing an outcome. This simplified calculation still is not a full DAT v2 permissibility verdict.";
     icon.textContent = "!";
   } else if (infinite) {
-    title.textContent = "Infinite regret, but no alternative selected";
-    copy.textContent = "You marked that no other option avoids removing an outcome. This result can only be compared when another option is available.";
+    title.textContent = "Infinite regret under these inputs";
+    copy.textContent = "At least one target outcome has positive probability but zero probability after the action. Whether another action avoids this result is not established by this calculation.";
     icon.textContent = "∞";
   } else {
-    title.textContent = "Finite regret";
-    copy.textContent = "This is the result for the numbers you entered. Compare it with other choices before deciding.";
+    title.textContent = "Finite regret under these inputs";
+    copy.textContent = "This is a result for the numbers and assumptions you entered, not a permission verdict. Compare alternatives and consider how uncertain your estimates are.";
     icon.textContent = "i";
   }
 
@@ -245,3 +253,167 @@ function loadExample() {
 }
 
 loadExample();
+
+const sensForm = document.querySelector("#sens-form");
+const sensError = document.querySelector("#sens-error");
+const sensResults = document.querySelector("#sens-results");
+const sensActions = document.querySelector("#sens-actions");
+const sensActionTemplate = document.querySelector("#sens-action-template");
+let sensActionCount = 0;
+
+function addSensAction() {
+  sensActionCount += 1;
+  const index = sensActionCount;
+  const card = sensActionTemplate.content.firstElementChild.cloneNode(true);
+  card.dataset.actionIndex = String(index);
+  card.querySelector("legend").textContent = `Action ${index}`;
+  card.querySelectorAll("[id]").forEach((item) => {
+    item.id = `${item.id}-${index}`;
+  });
+  card.querySelectorAll("label[for]").forEach((label) => {
+    label.htmlFor = `${label.htmlFor}-${index}`;
+  });
+  card.querySelector(".sens-remove-action").setAttribute("aria-label", `Remove action ${index}`);
+  sensActions.append(card);
+}
+
+function readSensNumber(input, label, options = {}) {
+  const raw = input.value.trim();
+  if (!raw) throw new Error(`${label} is required.`);
+  const value = Number(raw);
+  if (!Number.isFinite(value)) throw new Error(`${label} must be a finite number.`);
+  if (options.positive && value <= 0) throw new Error(`${label} must be greater than 0.`);
+  if (options.min !== undefined && value < options.min) {
+    throw new Error(`${label} must be at least ${options.min}.`);
+  }
+  if (options.max !== undefined && value > options.max) {
+    throw new Error(`${label} must be no more than ${options.max}.`);
+  }
+  return value;
+}
+
+function readSensAction(card) {
+  const field = (name) => card.querySelector(`[data-field="${name}"]`);
+  const name = field("name").value.trim();
+  if (!name) throw new Error("Every action needs a name.");
+
+  const action = {
+    name,
+    deltaF: readSensNumber(field("deltaF"), `${name}: ΔF`),
+    irr: readSensNumber(field("irr"), `${name}: irreversibility`, { min: 0 }),
+    ante: readSensNumber(field("ante"), `${name}: anticipatory volume`),
+    glue: readSensNumber(field("glue"), `${name}: gluability`, { min: 0 }),
+    expansion: readSensNumber(field("expansion"), `${name}: spectral expansion`, { min: 0 }),
+    normLoss: readSensNumber(field("normLoss"), `${name}: norm loss`, { min: 0, max: 1 }),
+    symmetry: field("symmetry").checked,
+    charges: field("charges").checked
+  };
+  return action;
+}
+
+function calculateSens() {
+  const weights = {
+    alpha: readSensNumber(document.querySelector("#sens-alpha"), "α", { positive: true }),
+    beta: readSensNumber(document.querySelector("#sens-beta"), "β", { positive: true }),
+    eta: readSensNumber(document.querySelector("#sens-eta"), "η", { positive: true }),
+    zeta: readSensNumber(document.querySelector("#sens-zeta"), "ζ", { positive: true }),
+    nu: readSensNumber(document.querySelector("#sens-nu"), "ν", { positive: true })
+  };
+  const threshold = readSensNumber(document.querySelector("#sens-theta"), "θ");
+  const tolerance = readSensNumber(document.querySelector("#sens-epsilon"), "εcomp", { min: 0 });
+  const stabilityLimit = readSensNumber(document.querySelector("#sens-rho"), "ρ", { min: 0 });
+  const cards = [...sensActions.querySelectorAll(".sens-action-card")];
+  if (cards.length < 2) throw new Error("Enter at least two actions to compare.");
+  const actions = cards.map(readSensAction);
+  const names = actions.map((action) => action.name.toLocaleLowerCase());
+  if (new Set(names).size !== names.length) throw new Error("Give each action a different name.");
+
+  actions.forEach((action) => {
+    action.score = -action.deltaF
+      - weights.beta * action.irr
+      + weights.alpha * action.ante
+      - weights.eta * action.glue
+      - weights.zeta * action.expansion
+      - weights.nu * action.normLoss;
+    if (!Number.isFinite(action.score)) {
+      throw new Error(`${action.name}: score overflowed; use smaller values or weights.`);
+    }
+    action.filterFailures = [];
+    if (!action.symmetry) action.filterFailures.push("symmetry invariance not checked");
+    if (!action.charges) action.filterFailures.push("charge conservation not checked");
+    if (action.expansion > stabilityLimit) action.filterFailures.push("spectral limit exceeded");
+    action.admissible = action.filterFailures.length === 0;
+  });
+
+  renderSens(actions, weights, threshold, tolerance);
+}
+
+function renderSens(actions, weights, threshold, tolerance) {
+  const eligible = actions.filter((action) => action.admissible).sort((a, b) => b.score - a.score);
+  const summary = document.querySelector("#sens-summary");
+  if (eligible.length === 0) {
+    summary.textContent = "No action passes all the hard filters you marked. Recheck the evidence and thresholds; this tool cannot determine whether a filter was correctly assessed.";
+  } else {
+    const leader = eligible[0];
+    const passesThreshold = leader.score >= threshold;
+    if (eligible.length === 1) {
+      summary.textContent = `${leader.name} is the only action that passes the stated filters. Its score is ${leader.score.toFixed(4)} and it ${passesThreshold ? "meets" : "does not meet"} your θ threshold.`;
+    } else {
+      const gap = leader.score - eligible[1].score;
+      const close = gap <= tolerance;
+      summary.textContent = close
+        ? `${leader.name} has the highest numeric score, but its lead (${gap.toFixed(4)}) is within εcomp (${tolerance.toFixed(4)}); treat the ranking as unresolved in practice. The top score ${passesThreshold ? "meets" : "does not meet"} your θ threshold.`
+        : `${leader.name} is the unique highest-scoring action under the entered estimates. Its lead (${gap.toFixed(4)}) exceeds εcomp (${tolerance.toFixed(4)}), and the top score ${passesThreshold ? "meets" : "does not meet"} your θ threshold.`;
+    }
+  }
+
+  const rows = [...actions]
+    .sort((a, b) => b.score - a.score)
+    .map((action) => {
+      const row = document.createElement("tr");
+      const filterResult = action.admissible
+        ? "Pass"
+        : `Excluded: ${action.filterFailures.join("; ")}`;
+      const thresholdResult = action.admissible
+        ? action.score >= threshold ? "Meets θ" : "Below θ"
+        : "Not assessed";
+      const scoreWork = `−(${action.deltaF}) − ${weights.beta}×${action.irr} + ${weights.alpha}×${action.ante} − ${weights.eta}×${action.glue} − ${weights.zeta}×${action.expansion} − ${weights.nu}×${action.normLoss}`;
+      [action.name, filterResult, action.score.toFixed(4), thresholdResult, scoreWork].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      return row;
+    });
+  document.querySelector("#sens-result-rows").replaceChildren(...rows);
+  sensResults.hidden = false;
+}
+
+addSensAction();
+addSensAction();
+
+document.querySelector("#sens-add-action").addEventListener("click", addSensAction);
+sensActions.addEventListener("click", (event) => {
+  const removeButton = event.target.closest(".sens-remove-action");
+  if (!removeButton) return;
+  if (sensActions.querySelectorAll(".sens-action-card").length <= 2) {
+    sensError.textContent = "Keep at least two actions for a comparison.";
+    sensError.hidden = false;
+    return;
+  }
+  removeButton.closest(".sens-action-card").remove();
+  sensError.hidden = true;
+});
+
+sensForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  sensError.hidden = true;
+  sensError.textContent = "";
+  try {
+    calculateSens();
+  } catch (error) {
+    sensError.textContent = error.message;
+    sensError.hidden = false;
+    sensResults.hidden = true;
+  }
+});
