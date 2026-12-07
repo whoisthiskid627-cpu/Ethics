@@ -417,6 +417,28 @@ td {
   margin: 7px 0;
 }
 
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.principle-card {
+  padding: 12px;
+  border: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.principle-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.principle-card p {
+  margin: 0;
+  font-size: 14px;
+}
+
 .sens-action-heading {
   display: flex;
   align-items: center;
@@ -510,7 +532,8 @@ footer {
 
   .input-grid,
   .metrics-grid,
-  .sens-actions {
+  .sens-actions,
+  .principle-grid {
     grid-template-columns: 1fr;
   }
 

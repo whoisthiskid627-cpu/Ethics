@@ -43,6 +43,7 @@
           </div>
           <div class="heading-actions">
             <a class="text-button" href="#math-guide">View formulas</a>
+            <a class="text-button" href="#dat-v3-foundations">DAT v3 principles</a>
             <a class="text-button" href="#sens-guide">Compare actions with SENS</a>
           </div>
         </div>
@@ -316,6 +317,119 @@
           <p>For example, one person could go from regret 0.50 to 4.50 while 100 people each improve from 0.50 to 0.30. Adding all scores would drop from 50.50 to 34.50 and hide the one person's large loss. Comparing the worst regret shows the increase from 0.50 to 4.50. This calculator evaluates one case, so it cannot compare multiple actions or people.</p>
         </article>
 
+      </details>
+
+      <details class="math-guide dat-v3-guide" id="dat-v3-foundations">
+        <summary>DAT v3: provisional foundational principles</summary>
+        <p class="math-intro">This is a proposed normative foundation, distinct from the existing DAT v2 calculator. The principles below are stated commitments, not conclusions derived from DAT equations. They are provisional and need argument, consistency checks, and adversarial testing before they can ground an automated decision procedure.</p>
+
+        <h2 class="full-math-title">Foundational obligations</h2>
+        <p>These are positive duties to respect and protect the conditions of meaningful authorship. Their application depends on context, feasibility, and competing duties.</p>
+        <div class="principle-grid">
+          <article class="principle-card">
+            <h3>O1 · Respect authorship</h3>
+            <p>Respect each morally considerable individual's genuine authorship, including their ability to form, revise, and pursue meaningful life trajectories.</p>
+          </article>
+          <article class="principle-card">
+            <h3>O2 · Prevent serious foreclosure</h3>
+            <p>When reasonably able, prevent or substantially reduce another person's serious and unjustified foreclosure, unless the intervention would cause an equally or more serious unjustified foreclosure.</p>
+          </article>
+          <article class="principle-card">
+            <h3>O3 · Preserve agency conditions</h3>
+            <p>Do not needlessly destroy the conditions others need to exercise, develop, or recover meaningful authorship.</p>
+          </article>
+          <article class="principle-card">
+            <h3>O4 · Repair wrongful damage</h3>
+            <p>When coercion, manipulation, deception, or unjustified interference wrongfully damages another person's authorship, make reasonable efforts to repair that damage where possible.</p>
+          </article>
+          <article class="principle-card">
+            <h3>O5 · Justify substantial restrictions</h3>
+            <p>Substantial restrictions on another person's meaningful authorship require a justification addressing necessity, proportionality, and less restrictive alternatives.</p>
+          </article>
+        </div>
+
+        <h2 class="full-math-title">Foundational prohibitions</h2>
+        <p>A prohibition is not treated as an unconditional ban when the principle itself allows a narrowly defined exception. Any exception must be explicit, supported, and assessed against the stated conditions.</p>
+        <div class="principle-grid">
+          <article class="principle-card">
+            <h3>P1 · Coercive authorship capture</h3>
+            <p>Do not deliberately subordinate another person's authorship through coercion, domination, or manipulation that substantially compromises their capacity to form and revise commitments.</p>
+          </article>
+          <article class="principle-card">
+            <h3>P2 · Unjustified foreclosure</h3>
+            <p>Do not impose severe, avoidable, and unjustified foreclosure on another person's meaningful future possibilities.</p>
+          </article>
+          <article class="principle-card">
+            <h3>P3 · Instrumental elimination</h3>
+            <p>Do not treat another morally considerable individual merely as an instrument for maximizing someone else's authorship or future possibilities.</p>
+          </article>
+          <article class="principle-card">
+            <h3>P4 · Deliberate agency destruction</h3>
+            <p>Do not deliberately destroy another person's capacity for meaningful authorship unless a sufficiently serious competing necessity justifies it.</p>
+          </article>
+          <article class="principle-card">
+            <h3>P5 · Arbitrary exclusion</h3>
+            <p>Do not exclude someone from moral consideration merely because their present decision-making capacity is limited, they cannot communicate preferences, or they depend on others.</p>
+          </article>
+        </div>
+
+        <article class="formula-item">
+          <h3>Admissibility comes before regret minimization</h3>
+          <div class="formula">\[
+            \mathbb O=\{O_1,O_2,O_3,O_4,O_5\},
+            \qquad
+            \mathbb P=\{P_1,P_2,P_3,P_4,P_5\}
+          \]</div>
+          <div class="formula">\[
+            A_{\mathrm{adm}}
+            =\left\{a\in A:
+            \bigwedge_{P_j\in\mathbb P}
+            \neg\mathrm{Violates}(P_j,a)\right\}
+          \]</div>
+          <p>This is the preliminary rule for actions with no applicable exception. For conditional prohibitions, the violation test must also specify the relevant justification and exception conditions; an exception cannot be assumed just because an action has a favorable score.</p>
+          <div class="formula">\[
+            a^*=\operatorname*{arg\,lexmin}_{a\in A_{\mathrm{adm}}}
+            \operatorname{Sort}_{\downarrow}
+            \left(\rho_1(a),\ldots,\rho_n(a)\right)
+          \]</div>
+          <ol>
+            <li>Screen actions against prohibitions, including any explicitly justified exceptions.</li>
+            <li>Identify applicable obligations and assess whether each action fulfills them. Keep this assessment separate from the regret score.</li>
+            <li>Compare individual authorship losses for the remaining feasible actions, worst-first, using the proposed minimax-leximin rule.</li>
+          </ol>
+          <p>An obligation cannot disappear merely because an action receives a favorable regret score. If no action satisfies all applicable duties, the framework needs a conflict-resolution procedure; it must not quietly label a score winner as permissible.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Conflict-resolution commitments</h3>
+          <ul>
+            <li>No individual's authorship automatically overrides everyone else's.</li>
+            <li>A larger number of beneficiaries does not automatically justify sacrificing one individual.</li>
+            <li>Any restriction must be proportionate to the competing threat or obligation.</li>
+            <li>When obligations conflict, prefer the feasible action that minimizes the most serious unjustified authorship violations.</li>
+          </ul>
+          <p>These commitments constrain the decision procedure but do not yet define a complete ordering for every conflict. The terms “serious,” “proportionate,” “feasible,” and “unjustified” need public criteria and should be tested for consistency.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>What is foundational, and what is derived</h3>
+          <p>The proposed foundation consists of equal basic moral consideration; respect for genuine authorship; prevention of serious unjustified foreclosure; preservation and restoration of agency; justification of substantial restrictions; and safeguards against coercive capture, instrumentalization, and arbitrary exclusion.</p>
+          <p>Genuine-authorship measures, counterfactual foreclosure, normalized regret, capture, admissibility tests, and minimax-leximin comparisons are mathematical machinery proposed to operationalize those commitments. They do not prove the axioms. The axioms' mutual consistency and independence remain open questions.</p>
+        </article>
+
+        <article class="formula-item">
+          <h3>Adversarial cases to test before adoption</h3>
+          <ul>
+            <li><strong>Abortion:</strong> Specify whose interests and authorship count, how uncertainty and bodily agency are treated, and which constraints are foundational.</li>
+            <li><strong>Self-defense:</strong> Test necessity, proportionality, imminent threat, and the difference between stopping a threat and punishing someone.</li>
+            <li><strong>Medical triage:</strong> Test scarcity, equal consideration, prognosis uncertainty, and whether relevant differences can be justified without arbitrary exclusion.</li>
+            <li><strong>Coercion:</strong> Distinguish protective intervention from domination, and test repair duties after authorship has been damaged.</li>
+            <li><strong>One person versus many:</strong> Test the prohibition on instrumental elimination against duties to prevent serious foreclosure, without making headcount decisive by itself.</li>
+          </ul>
+          <p>These are stress tests, not precomputed verdicts. A sound v3 procedure should state its facts, uncertainty, applicable principles, exceptions, and unresolved disagreements for each case.</p>
+        </article>
+
+        <p class="model-caveat">DAT v3 is a provisional normative proposal and is not implemented by the DAT v2 calculator on this page. Do not interpret the existing calculator's numbers as testing these axioms or deciding whether an action is obligatory, permissible, or prohibited.</p>
       </details>
 
       <details class="math-guide sens-guide" id="sens-guide">
