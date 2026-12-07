@@ -100,12 +100,6 @@ h1 span {
   gap: 12px;
 }
 
-.heading-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 h2 {
   font-size: 25px;
 }
@@ -417,157 +411,6 @@ td {
   margin: 7px 0;
 }
 
-.principle-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.principle-card {
-  padding: 12px;
-  border: 1px solid #ccc;
-  background: #fafafa;
-}
-
-.principle-card h3 {
-  margin: 0 0 6px;
-  font-size: 15px;
-}
-
-.principle-card p {
-  margin: 0;
-  font-size: 14px;
-}
-
-.foundation-finalization {
-  margin: 25px 0;
-  padding: 16px;
-  border: 2px solid #555;
-}
-
-.foundation-finalization > h3 {
-  margin: 24px 0 10px;
-  padding-top: 14px;
-  border-top: 2px solid #ccc;
-}
-
-.foundation-principles,
-.foundation-checks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.foundation-principle,
-.foundation-check,
-.review-principle {
-  min-width: 0;
-  margin: 0;
-  padding: 13px;
-  border: 1px solid #ccc;
-}
-
-.foundation-principle h4,
-.review-principle h5 {
-  margin: 0 0 6px;
-  font-size: 16px;
-}
-
-.principle-role,
-.principle-label {
-  color: #555;
-  font-size: 12px;
-}
-
-.principle-label {
-  margin: 10px 0 2px;
-  font-weight: bold;
-}
-
-.principle-wording {
-  margin: 5px 0;
-  padding: 8px 10px;
-  border-left: 3px solid #888;
-  background: #f5f5f5;
-}
-
-.principle-note,
-.known-concern {
-  padding: 8px;
-  background: #fff8e8;
-  font-size: 13px;
-}
-
-.foundation-status-label,
-.foundation-notes-label {
-  display: block;
-  margin-top: 12px;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.foundation-principle select,
-.foundation-check select,
-.foundation-principle textarea,
-.foundation-check textarea {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #999;
-  background: white;
-  color: #222;
-  font: 14px/1.5 Arial, sans-serif;
-}
-
-.foundation-principle textarea,
-.foundation-check textarea {
-  resize: vertical;
-}
-
-.foundation-confirmation {
-  margin-top: 20px;
-  padding: 14px;
-  border: 2px solid #555;
-  background: #fafafa;
-}
-
-.foundation-confirmation h3 {
-  margin-top: 0;
-}
-
-.foundation-confirmation h4 {
-  margin: 20px 0 8px;
-}
-
-.review-principle {
-  margin: 10px 0;
-  background: white;
-}
-
-.review-check {
-  padding: 8px;
-  border-bottom: 1px solid #ddd;
-  font-size: 13px;
-}
-
-.approval-row {
-  margin: 18px 0;
-  padding: 12px;
-  border: 1px solid #999;
-  background: white;
-}
-
-.foundation-finalized {
-  margin-top: 16px;
-  padding: 12px;
-  border: 1px solid #666;
-  background: #f5f5f5;
-}
-
-.foundation-save-status {
-  margin: 12px 0;
-  font-size: 13px;
-}
-
 .formula {
   overflow-x: auto;
   margin: 10px 0;
@@ -622,10 +465,7 @@ footer {
   }
 
   .input-grid,
-  .metrics-grid,
-  .principle-grid,
-  .foundation-principles,
-  .foundation-checks {
+  .metrics-grid {
     grid-template-columns: 1fr;
   }
 

@@ -20,8 +20,6 @@ It computes a simplified, single-locus version of:
 
 The page includes an expandable plain-language guide to the calculator formulas and the additional equations in the DAT v2 source text. It explains each formula, its variables, DAT v2's rationale, and which equations the simplified calculator does not implement.
 
-The DAT v3 section presents provisional foundational obligations and prohibitions, including Kant's Principle of Humanity, conflict-resolution commitments, and cases for further testing. Its finalization review records principle decisions and consistency checks in the current browser. Finalization requires explicit approval and displays unresolved issues. It does not certify that DAT v3 is complete or that the DAT v2 calculator implements it.
-
 The calculator reports infinite or finite regret under the entered assumptions; it does not issue a DAT v2 permissibility verdict. DAT v2 requires comparisons among actions and depends on assumptions that its source text itself describes as unresolved. Results are decision support under the entered model, not authoritative moral judgments.
 
 For foreclosure, each entered P row is treated as the only remaining feasible distribution for that frame. The complete theory's infimum over feasible sets, model-uncertainty aggregation, and multi-locus minimax/leximin action comparison are not implemented. The tool therefore illustrates selected DAT v2 calculations; it is not a complete implementation of the theory.
